@@ -1,0 +1,16 @@
+fastapi==0.170.8
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+alembic==1.20.1
+pymupdf==2.3
+fastembed==0.10.1
+numpy==2.6.0
+groq==1.7.0
+python-multipart==0.0.37
+pyyaml==6.0.5
+reportlab==5.2.0
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.8

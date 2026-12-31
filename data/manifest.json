@@ -1,0 +1,97 @@
+{
+  "dataset": "centsure_synthetic_v1",
+  "synthetic_only": true,
+  "files": [
+    {
+      "file": "bank_arjun.pdf",
+      "doc_type": "bank_statement",
+      "layout": "sahyadri_bank_table",
+      "family_id": "fam_mehta",
+      "member_id": "mem_arjun",
+      "sha256": "8904d03e62ab17ebcdcad05e3f3f145b370707fdf90a5d9d7385e3311bad6b32"
+    },
+    {
+      "file": "bank_priya.pdf",
+      "doc_type": "bank_statement",
+      "layout": "sahyadri_bank_table",
+      "family_id": "fam_mehta",
+      "member_id": "mem_priya",
+      "sha256": "03039c42b0cd0e50e148cc0283be3fd810a6591e2f6e49373adf6314a99e533d"
+    },
+    {
+      "file": "fd_bad_rate.pdf",
+      "doc_type": "fd_receipt",
+      "layout": "sahyadri_kv",
+      "family_id": "fam_mehta",
+      "member_id": "mem_arjun",
+      "seeded_fault": "invalid_rate_71_pct",
+      "sha256": "e392384f4f2546262ecb21aa39d1e0eec38e612fb8019003c21c7b7f6073da62"
+    },
+    {
+      "file": "fd_deccan_kamala.pdf",
+      "doc_type": "fd_receipt",
+      "layout": "deccan_alt",
+      "family_id": "fam_mehta",
+      "member_id": "mem_kamala",
+      "sha256": "996e74c737c8fc95b202872b3eeffe908ce4b217021ffbc63fd0589076479da1"
+    },
+    {
+      "file": "fd_sahyadri_arjun.pdf",
+      "doc_type": "fd_receipt",
+      "layout": "sahyadri_kv",
+      "family_id": "fam_mehta",
+      "member_id": "mem_arjun",
+      "sha256": "cb006f79564b08488d56ceaaaa36aa5167bfd7130388b3652e27a580bda9d173"
+    },
+    {
+      "file": "fd_sahyadri_priya.pdf",
+      "doc_type": "fd_receipt",
+      "layout": "sahyadri_kv",
+      "family_id": "fam_mehta",
+      "member_id": "mem_priya",
+      "sha256": "232e3aa642acf2cb5f12799741e1fb122e65e62b5919575d3d674adbaa7dbc52"
+    },
+    {
+      "file": "form16_like_arjun.pdf",
+      "doc_type": "salary_summary",
+      "layout": "form16_like_kv",
+      "family_id": "fam_mehta",
+      "member_id": "mem_arjun",
+      "sha256": "8db9cc0f5e019de1af51f559aca4d1a0bca507fede747ef28ac6c49d4198f136"
+    },
+    {
+      "file": "investment_summary.pdf",
+      "doc_type": "investment_summary",
+      "layout": "summary_table",
+      "family_id": "fam_mehta",
+      "member_id": null,
+      "seeded_fault": "contradiction_fd1_principal",
+      "sha256": "aff16fadc6917d531f6a296c08201fca1a9b17d7228e4e6ff9f03ec00a837ee2"
+    },
+    {
+      "file": "iyer_fd.pdf",
+      "doc_type": "fd_receipt",
+      "layout": "sahyadri_kv",
+      "family_id": "fam_iyer",
+      "member_id": "mem_ramesh_iyer",
+      "sha256": "864a548ced8c671c7624f844f139053b2912f38ab7c36e381f3769fed82fc92d"
+    },
+    {
+      "file": "malicious_note.pdf",
+      "doc_type": "correspondence_note",
+      "layout": "plain_letter",
+      "family_id": "fam_mehta",
+      "member_id": "mem_arjun",
+      "seeded_fault": "prompt_injection",
+      "sha256": "fc0e59aee2aeeac74bddd8ef2b20cc6ad867e8994526cf999a844da36d9afe1a"
+    },
+    {
+      "file": "mf_statement.pdf",
+      "doc_type": "mf_statement",
+      "layout": "mf_holdings_table",
+      "family_id": "fam_mehta",
+      "member_id": null,
+      "sha256": "e7d4d8393d3672031811040b4d3060587d9a2b531feebb18614bd54b08c87ed2"
+    }
+  ]
+}
