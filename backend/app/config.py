@@ -27,6 +27,9 @@ class Settings(BaseSettings):
 
     log_level: str = "INFO"
     rules_path: str = "rules/in/ty2026_27.yaml"
+    families_path: str = "../data/families.yaml"
+    manifest_path: str = "../data/manifest.json"
+    max_upload_pages: int = 20
 
     @property
     def cors_origins(self) -> list[str]:
@@ -35,6 +38,14 @@ class Settings(BaseSettings):
     @property
     def rules_file(self) -> Path:
         return Path(self.rules_path)
+
+    @property
+    def families_file(self) -> Path:
+        return Path(self.families_path)
+
+    @property
+    def manifest_file(self) -> Path:
+        return Path(self.manifest_path)
 
 
 @lru_cache

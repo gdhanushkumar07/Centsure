@@ -8,7 +8,23 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api import chat as chat_api
+from app.api import demo as demo_api
+from app.api import documents as documents_api
+from app.api import eval_api
+from app.api import reviews as reviews_api
+from app.api.deps import ApiError
+from app.api.ratelimit import SlidingWindowRateLimiter
+from app.auth.scope import seed_demo_families
 from app.config import Settings, get_settings
+from app.db import (
+    Base,
+    check_db_connectivity,
+    create_db_engine,
+    ensure_fts_table,
+    make_session_factory,
+)
+from app.engine.rules import inspect_rules_file
 
 API_PREFIX = "/api/v1"
 
@@ -24,10 +40,7 @@ def _configure_logging(level: str) -> logging.Logger:
 
 
 def _check_rules_state(settings: Settings) -> dict[str, Any]:
-    rules_file = settings.rules_file
-    if not rules_file.exists():
-        return {"status": "missing", "verified": False, "path": str(rules_file)}
-    return {"status": "present_unverified", "verified": False, "path": str(rules_file)}
+    return inspect_rules_file(settings.rules_file)
 
 
 def _check_llm_state(settings: Settings) -> dict[str, Any]:
@@ -41,24 +54,28 @@ def _check_llm_state(settings: Settings) -> dict[str, Any]:
     }
 
 
-def _check_db_state(settings: Settings) -> dict[str, Any]:
-    # Database schema and migrations are added in Phase 3.
-    return {
-        "status": "not_initialized",
-        "engine": "sqlite",
-        "configured": bool(settings.database_url),
-    }
-
-
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
     logger = _configure_logging(cfg.log_level)
+
+    engine = create_db_engine(cfg.database_url)
+    Base.metadata.create_all(bind=engine)
+    ensure_fts_table(engine)
+    session_factory = make_session_factory(engine)
+    if cfg.families_file.exists():
+        with session_factory() as db:
+            seed_demo_families(db, cfg.families_file)
 
     app = FastAPI(
         title="Centsure API",
         version="0.1.0",
         description="Proof of concept for a financial AI that never makes up numbers.",
     )
+    app.state.settings = cfg
+    app.state.engine = engine
+    app.state.session_factory = session_factory
+    app.state.chat_limiter = SlidingWindowRateLimiter(max_requests=10, window_seconds=60)
+    app.state.upload_limiter = SlidingWindowRateLimiter(max_requests=10, window_seconds=3600)
 
     app.add_middleware(
         CORSMiddleware,
@@ -89,6 +106,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         return response
 
+    @app.exception_handler(ApiError)
+    async def api_error_handler(request: Request, exc: ApiError):
+        trace_id = getattr(request.state, "trace_id", str(uuid.uuid4()))
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "error": {
+                    "code": exc.code,
+                    "message": exc.message,
+                    "trace_id": trace_id,
+                }
+            },
+        )
+
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception):
         trace_id = getattr(request.state, "trace_id", str(uuid.uuid4()))
@@ -114,13 +145,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get(f"{API_PREFIX}/health", tags=["system"])
     def health() -> dict[str, Any]:
+        with session_factory() as db:
+            db_state = check_db_connectivity(db)
         return {
-            "status": "ok",
-            "db": _check_db_state(cfg),
+            "status": "ok" if db_state.get("status") == "ok" else "degraded",
+            "db": db_state,
             "rules": _check_rules_state(cfg),
             "llm": _check_llm_state(cfg),
             "public_demo": cfg.public_demo,
         }
+
+    app.include_router(demo_api.router, prefix=API_PREFIX)
+    app.include_router(documents_api.router, prefix=API_PREFIX)
+    app.include_router(reviews_api.router, prefix=API_PREFIX)
+    app.include_router(chat_api.router, prefix=API_PREFIX)
+    app.include_router(eval_api.router, prefix=API_PREFIX)
 
     return app
 

@@ -28,8 +28,15 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.lock
       - run: pip install -r requirements.lock
-      - run: ruff check .
+      - run: ruff check . ../data/generate.py ../scripts/check_secrets.py ../eval
+      - name: Verify Alembic migrations on empty SQLite DB
+        env:
+          DATABASE_URL: sqlite:////tmp/ci_centsure.db
+        run: alembic upgrade head
       - run: pytest -q
+      - name: Run offline verifier fault injection
+        working-directory: .
+        run: python -m eval.fault_injection
 
   frontend:
     runs-on: ubuntu-latest

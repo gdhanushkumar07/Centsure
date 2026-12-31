@@ -1,0 +1,110 @@
+# TEST FIXTURE ONLY — NOT FOR PRODUCTION USE.
+# Clearly labelled synthetic rules fixture so pure-Python engine unit tests
+# can verify slab, rebate, marginal relief, old regime, clubbing, TDS, and surcharge logic.
+# Real rules live in backend/rules/in/ty2026_27.yaml with verified_by: null until owner-verified.
+
+tax_year: "2026-27"
+act: "Income-tax Act, 2025 (TEST FIXTURE)"
+rules_version: "test-fixture-ty2026-27"
+is_test_fixture: true
+
+rules:
+  new_regime_slabs:
+    section: "202"
+    slabs:
+      - [400000, 0]
+      - [800000, 5]
+      - [1200000, 10]
+      - [1600000, 15]
+      - [2000000, 20]
+      - [2400000, 25]
+      - [null, 30]
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  rebate_new:
+    section: "156(2)"
+    max_rupees: 60000
+    income_limit_rupees: 1200000
+    marginal_relief: true
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  std_deduction_salary:
+    section: "19"
+    new_rupees: 75000
+    old_rupees: 50000
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  cess:
+    section: "cess"
+    rate_pct: 4
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  clubbing:
+    section: "99"
+    applies_to: [spouse, minor_child, sons_wife]
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  tds_bank_interest:
+    section: "393"
+    threshold_rupees: 50000
+    senior_threshold_rupees: 100000
+    rate_pct: 10
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  # Synthetic old-regime fixture parameters for testing age-slab dispatch logic.
+  old_regime_slabs:
+    section: "old_fixture"
+    below_60:
+      - [250000, 0]
+      - [500000, 5]
+      - [1000000, 20]
+      - [null, 30]
+    senior_60_to_79:
+      - [300000, 0]
+      - [500000, 5]
+      - [1000000, 20]
+      - [null, 30]
+    super_senior_80_plus:
+      - [500000, 0]
+      - [1000000, 20]
+      - [null, 30]
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  rebate_old:
+    section: "rebate_old_fixture"
+    max_rupees: 12500
+    income_limit_rupees: 500000
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  deposit_interest_deduction:
+    section: "153"
+    non_senior_max_rupees: 10000
+    senior_max_rupees: 50000
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  surcharge:
+    section: "surcharge_fixture"
+    # Synthetic progressive tiers for unit testing marginal relief math (P1).
+    tiers:
+      - [5000000, 0]
+      - [10000000, 10]
+      - [20000000, 15]
+      - [null, 25]
+    max_supported_income_rupees: 50000000
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"
+
+  rounding:
+    section: "rounding_fixture"
+    round_tax_to_rupees: null   # null = exact paise (matches S06 worked example ₹2,307.50)
+    source_url: "test://fixture"
+    verified_by: "TEST_FIXTURE_NOT_FOR_PRODUCTION"

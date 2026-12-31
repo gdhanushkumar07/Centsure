@@ -1,0 +1,93 @@
+# Centsure Tax Rules — India, Tax Year 2026-27
+# IMPORTANT: Do NOT use for computation while verified_by is null.
+# Only the project owner fills source_url and verified_by after verifying
+# against the official Income-tax Act, 2025 text and Finance Act 2026.
+
+tax_year: "2026-27"
+act: "Income-tax Act, 2025"
+rules_version: "in-ty2026-27-unverified-draft"
+
+rules:
+  new_regime_slabs:
+    section: "202"
+    slabs:
+      - [400000, 0]
+      - [800000, 5]
+      - [1200000, 10]
+      - [1600000, 15]
+      - [2000000, 20]
+      - [2400000, 25]
+      - [null, 30]
+    source_url: null
+    verified_by: null
+
+  rebate_new:
+    section: "156(2)"
+    max_rupees: 60000
+    income_limit_rupees: 1200000
+    marginal_relief: true
+    source_url: null
+    verified_by: null
+
+  std_deduction_salary:
+    section: "19"
+    new_rupees: 75000
+    old_rupees: 50000
+    source_url: null
+    verified_by: null
+
+  cess:
+    section: null
+    rate_pct: 4
+    source_url: null
+    verified_by: null
+
+  clubbing:
+    section: "99"
+    applies_to: [spouse, minor_child, sons_wife]
+    source_url: null
+    verified_by: null
+
+  tds_bank_interest:
+    section: "393"
+    threshold_rupees: 50000
+    senior_threshold_rupees: 100000
+    rate_pct: 10
+    source_url: null
+    verified_by: null
+
+  # Fill parameters below only after verifying against official Act & Finance Act 2026.
+  old_regime_slabs:
+    section: null
+    below_60: null
+    senior_60_to_79: null
+    super_senior_80_plus: null
+    source_url: null
+    verified_by: null
+
+  rebate_old:
+    section: null
+    max_rupees: null
+    income_limit_rupees: null
+    source_url: null
+    verified_by: null
+
+  deposit_interest_deduction:
+    section: "153"
+    non_senior_max_rupees: null
+    senior_max_rupees: null
+    source_url: null
+    verified_by: null
+
+  surcharge:
+    section: null
+    tiers: null
+    max_supported_income_rupees: 5000000
+    source_url: null
+    verified_by: null
+
+  rounding:
+    section: null
+    round_tax_to_rupees: null
+    source_url: null
+    verified_by: null
